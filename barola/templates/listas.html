@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Listas · barOLA{% endblock %}
+{% block clase %}pagina-listas{% endblock %}
+{% block contenido %}
+{% for lista, titulo, ayuda in [("tragos", "🍹 Tragos", "Nuevo trago"), ("nombres", "🙋 Nombres", "Nuevo nombre")] %}
+<section class="tarjeta">
+  <h2>{{ titulo }} <span class="contador" data-cuenta="{{ lista }}">0</span></h2>
+  <form class="alta" data-lista="{{ lista }}">
+    <input type="text" maxlength="40" placeholder="{{ ayuda }}" autocomplete="off" enterkeyhint="done" required>
+    <button class="btn principal" type="submit">Añadir</button>
+  </form>
+  <ul class="elementos" data-lista="{{ lista }}"></ul>
+</section>
+{% endfor %}
+<p class="peq muted centro">Lo que escribes como «Nuevo…» al pedir también se guarda aquí solo.</p>
+{% endblock %}
