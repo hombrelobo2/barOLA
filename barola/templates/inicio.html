@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% block clase %}pagina-pedir{% endblock %}
 {% block contenido %}
-<section class="tarjeta">
+<section class="tarjeta" id="formulario">
+  <p class="editando" id="editando" hidden>✏️ Editando una línea del pedido</p>
   <label class="campo">
     <span>🍹 Trago</span>
     <select id="sel-trago" data-lista="tragos" data-nuevo="Nuevo trago"></select>
@@ -19,11 +20,12 @@
     <select id="sel-nombre" data-lista="nombres" data-nuevo="Nuevo nombre"></select>
   </label>
   <button type="button" class="btn grande principal" id="anadir">➕ Añadir al pedido</button>
+  <button type="button" class="btn grande cancelar" id="cancelar" hidden>Cancelar</button>
 </section>
 
 <section class="tarjeta">
   <h2>Pedido <span class="contador" id="total">0</span></h2>
-  <ul class="lineas" id="lineas"></ul>
+  <ul class="grupos" id="lineas"></ul>
   <p class="vacio" id="vacio">Todavía no hay nada pedido.</p>
 </section>
 

@@ -66,3 +66,18 @@ def test_validacion(cli):
     assert cli.post("/api/pedido", json={"trago": "Caña", "cantidad": "x"}).status_code == 400
     # sin JSON (formulario de otra web) no se acepta
     assert cli.post("/api/pedido/reset", data={"a": 1}).status_code == 415
+
+
+def test_editar_linea(cli):
+    est = post(cli, "/api/pedido", trago="Moscato", cantidad=1, nombre="Rebecca")
+    lid = est["pedido"][0]["id"]
+    est = cli.put(f"/api/pedido/{lid}", json={"trago": "Crianza", "cantidad": 2, "nombre": "Argia"}).get_json()
+    assert est["pedido"] == [{"id": lid, "trago": "Crianza", "nombre": "Argia", "cantidad": 2}]
+    assert "Argia" in [n["nombre"] for n in est["nombres"]]
+    # editar hasta coincidir con otra línea las junta
+    est = post(cli, "/api/pedido", trago="Moscato", cantidad=1, nombre="Monica")
+    otra = [p for p in est["pedido"] if p["nombre"] == "Monica"][0]["id"]
+    est = cli.put(f"/api/pedido/{otra}", json={"trago": "crianza", "cantidad": 1, "nombre": "argia"}).get_json()
+    assert est["pedido"] == [{"id": lid, "trago": "Crianza", "nombre": "Argia", "cantidad": 3}]
+    assert cli.put("/api/pedido/999", json={"trago": "x", "cantidad": 1, "nombre": ""}).status_code == 404
+    assert cli.put(f"/api/pedido/{lid}", json={"trago": "x", "cantidad": 0, "nombre": ""}).status_code == 400
