@@ -16,8 +16,8 @@ MAX_TEXTO = 40
 MAX_CANTIDAD = 50
 
 TRAGOS_INICIALES = [
-    "Caña", "Doble", "Tercio", "Cerveza sin", "Clara", "Vino tinto", "Vino blanco",
-    "Vermut", "Tinto de verano", "Gin tonic", "Ron cola", "Refresco", "Agua", "Café",
+    "Caña", "Kalimotxo", "Rueda", "Verdejo", "Crianza", "Moscato", "Radler",
+    "Tinto de verano", "Sidra en copa sin escanciar",
 ]
 
 ESQUEMA = """
