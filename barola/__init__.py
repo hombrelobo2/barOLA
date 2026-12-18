@@ -173,6 +173,35 @@ def create_app(datos=None):
         c.commit()
         return jsonify(estado())
 
+    @app.put("/api/pedido/<int:lid>")
+    def api_editar(lid):
+        trago = limpiar(json_campo("trago"))
+        nombre = limpiar(json_campo("nombre"))
+        try:
+            cantidad = int(json_campo("cantidad"))
+        except (TypeError, ValueError):
+            abort(400)
+        if not trago or not 1 <= cantidad <= MAX_CANTIDAD:
+            abort(400)
+        c = bd()
+        if not c.execute("SELECT 1 FROM pedido WHERE id = ?", (lid,)).fetchone():
+            abort(404)
+        c.execute("INSERT OR IGNORE INTO tragos (nombre) VALUES (?)", (trago,))
+        if nombre:
+            c.execute("INSERT OR IGNORE INTO nombres (nombre) VALUES (?)", (nombre,))
+        # Si ya hay otra línea con ese trago para esa persona, se juntan en una
+        otra = c.execute("SELECT id FROM pedido WHERE id != ? AND trago = ? COLLATE NOCASE AND nombre = ? COLLATE NOCASE",
+                         (lid, trago, nombre)).fetchone()
+        if otra:
+            c.execute("UPDATE pedido SET cantidad = MIN(cantidad + ?, ?) WHERE id = ?",
+                      (cantidad, MAX_CANTIDAD, otra["id"]))
+            c.execute("DELETE FROM pedido WHERE id = ?", (lid,))
+        else:
+            c.execute("UPDATE pedido SET trago = ?, nombre = ?, cantidad = ? WHERE id = ?",
+                      (trago, nombre, cantidad, lid))
+        c.commit()
+        return jsonify(estado())
+
     @app.delete("/api/pedido/<int:lid>")
     def api_quitar(lid):
         c = bd()

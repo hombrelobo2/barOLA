@@ -3,7 +3,7 @@
 App para pedir tragos en el bar desde el móvil. De la familia [CestaOLA](https://github.com/hombrelobo2/CestaOLA).
 
 - **Pedir:** desplegables grandes de **trago**, **cantidad** y **para quién**. «➕ Nuevo…» al final de cada desplegable añade un trago o un nombre al momento.
-- **Pedido compartido:** todos los móviles que abren la web ven el mismo pedido (se refresca cada 3 s). Cada línea tiene −, + y ✕; si alguien vuelve a pedir el mismo trago se suma a su línea.
+- **Pedido compartido:** todos los móviles que abren la web ven el mismo pedido (se refresca cada 3 s), **agrupado por bebida** («2 × Moscato (Rebecca y Monica)»). Cada persona tiene −, + y ✏️ para cambiar bebida, cantidad o nombre; con − en 1 se quita.
 - **🍻 Enseñar al barman:** pantalla oscura con letra enorme, agrupada por trago («3 Caña · Ana ×2 · Luis») y la pantalla no se apaga.
 - **🗑️ Reset del pedido:** vacía el pedido para todos (pide confirmación). Las listas no se tocan.
 - **Listas:** añadir, renombrar y borrar tragos y nombres. Lo que se pide con un nombre o trago nuevo también entra solo.
