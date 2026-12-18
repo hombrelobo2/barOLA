@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="{% block color %}#7b1e2c{% endblock %}">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>{% block titulo %}barOLA{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍻</text></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}?v={{ commit or version }}">
+</head>
+<body class="{% block clase %}{% endblock %}">
+  {% block cuerpo %}
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="{{ url_for('inicio') }}">🍻 barOLA</a>
+      <nav class="pestanas">
+        {% set ep = request.endpoint %}
+        <a href="{{ url_for('inicio') }}" class="{{ 'activo' if ep == 'inicio' }}">Pedir</a>
+        <a href="{{ url_for('listas') }}" class="{{ 'activo' if ep == 'listas' }}">Listas</a>
+      </nav>
+    </div>
+  </header>
+  <main class="contenedor">{% block contenido %}{% endblock %}</main>
+  <footer class="pie">
+    <div>barOLA · Code por Hombrelobo</div>
+    <div><a href="https://github.com/hombrelobo2/barOLA" target="_blank" rel="noopener">github.com/hombrelobo2/barOLA</a></div>
+    <div class="peq">Software libre · GPL-3.0 · Versión {{ version }}{% if commit %} · {{ commit }}{% endif %}</div>
+  </footer>
+  {% endblock %}
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}?v={{ commit or version }}"></script>
+</body>
+</html>

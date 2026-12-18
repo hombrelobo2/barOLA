@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Pedido · barOLA{% endblock %}
+{% block color %}#140c0a{% endblock %}
+{% block clase %}pagina-barman{% endblock %}
+{% block cuerpo %}
+<main class="barman-pantalla">
+  <h1>Pedido <span id="total">0</span></h1>
+  <ul class="barman-lista" id="barman"></ul>
+  <p class="vacio" id="vacio">No hay nada pedido.</p>
+  <a class="btn grande volver" href="{{ url_for('inicio') }}">← Volver</a>
+</main>
+{% endblock %}

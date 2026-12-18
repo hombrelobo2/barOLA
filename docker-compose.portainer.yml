@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# barOLA para Portainer (Stacks → Add stack → Web editor, o Repository con este archivo).
+# Igual que CestaOLA: la imagen se construye directamente desde GitHub (rama main).
+# Cambia solo lo marcado con  <-- CAMBIA
+
+services:
+  web:
+    build:
+      context: https://github.com/hombrelobo2/barOLA.git#main
+    image: barola:local
+    pull_policy: build            # construir siempre, nunca buscar en Docker Hub
+    container_name: barola
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Madrid
+      PUID: "1000"
+      PGID: "1000"
+      BAROLA_DATA: /data
+    ports:
+      - "8010:8000"               # <-- CAMBIA el de la izquierda si 8010 está ocupado (8000 CestaOLA, 8080/8443 Home Dojo)
+    volumes:
+      - barola-datos:/data
+
+volumes:
+  barola-datos:

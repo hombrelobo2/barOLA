@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block clase %}pagina-pedir{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <label class="campo">
+    <span>🍹 Trago</span>
+    <select id="sel-trago" data-lista="tragos" data-nuevo="Nuevo trago"></select>
+  </label>
+  <label class="campo">
+    <span>🔢 Cantidad</span>
+    <div class="cantidad">
+      <button type="button" class="btn redondo" id="menos" aria-label="Una menos">−</button>
+      <select id="sel-cantidad"></select>
+      <button type="button" class="btn redondo" id="mas" aria-label="Una más">+</button>
+    </div>
+  </label>
+  <label class="campo">
+    <span>🙋 Para</span>
+    <select id="sel-nombre" data-lista="nombres" data-nuevo="Nuevo nombre"></select>
+  </label>
+  <button type="button" class="btn grande principal" id="anadir">➕ Añadir al pedido</button>
+</section>
+
+<section class="tarjeta">
+  <h2>Pedido <span class="contador" id="total">0</span></h2>
+  <ul class="lineas" id="lineas"></ul>
+  <p class="vacio" id="vacio">Todavía no hay nada pedido.</p>
+</section>
+
+<div class="acciones">
+  <a class="btn grande barman" id="ir-barman" href="{{ url_for('barman') }}">🍻 Enseñar al barman</a>
+  <button type="button" class="btn grande peligro" id="reset">🗑️ Reset del pedido</button>
+</div>
+{% endblock %}
