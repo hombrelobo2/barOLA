@@ -1,0 +1,8 @@
+{
+  "appId": "es.hombrelobo.barola",
+  "appName": "barOLA",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#f6efe4"
+  }
+}

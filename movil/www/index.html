@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7b1e2c">
+  <title>barOLA</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later · barOLA móvil · Code por Hombrelobo -->
+<body class="pagina-pedir">
+  <div id="app-normal">
+    <header class="cabecera">
+      <div class="contenedor">
+        <a class="marca" href="#pedir">🍻 barOLA</a>
+        <nav class="pestanas">
+          <a href="#pedir" data-pestana="pedir">Pedir</a>
+          <a href="#listas" data-pestana="listas">Listas</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="contenedor" data-vista="pedir">
+      <section class="tarjeta" id="formulario">
+        <p class="editando" id="editando" hidden>✏️ Editando una línea del pedido</p>
+        <label class="campo">
+          <span>🍹 Trago</span>
+          <select id="sel-trago" data-lista="tragos" data-nuevo="Nuevo trago"></select>
+        </label>
+        <label class="campo">
+          <span>🔢 Cantidad</span>
+          <div class="cantidad">
+            <button type="button" class="btn redondo" id="menos" aria-label="Una menos">−</button>
+            <select id="sel-cantidad"></select>
+            <button type="button" class="btn redondo" id="mas" aria-label="Una más">+</button>
+          </div>
+        </label>
+        <label class="campo">
+          <span>🙋 Para</span>
+          <select id="sel-nombre" data-lista="nombres" data-nuevo="Nuevo nombre"></select>
+        </label>
+        <button type="button" class="btn grande principal" id="anadir">➕ Añadir al pedido</button>
+        <button type="button" class="btn grande cancelar" id="cancelar" hidden>Cancelar</button>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Pedido <span class="contador" id="total">0</span></h2>
+        <ul class="grupos" id="lineas"></ul>
+        <p class="vacio" id="vacio">Todavía no hay nada pedido.</p>
+      </section>
+
+      <div class="acciones">
+        <a class="btn grande barman" href="#barman">🍻 Enseñar al barman</a>
+        <button type="button" class="btn grande peligro" id="reset">🗑️ Reset del pedido</button>
+      </div>
+    </main>
+
+    <main class="contenedor" data-vista="listas" hidden>
+      <section class="tarjeta">
+        <h2>🍹 Tragos <span class="contador" data-cuenta="tragos">0</span></h2>
+        <form class="alta" data-lista="tragos">
+          <input type="text" maxlength="40" placeholder="Nuevo trago" autocomplete="off" enterkeyhint="done" required>
+          <button class="btn principal" type="submit">Añadir</button>
+        </form>
+        <ul class="elementos" data-lista="tragos"></ul>
+      </section>
+      <section class="tarjeta">
+        <h2>🙋 Nombres <span class="contador" data-cuenta="nombres">0</span></h2>
+        <form class="alta" data-lista="nombres">
+          <input type="text" maxlength="40" placeholder="Nuevo nombre" autocomplete="off" enterkeyhint="done" required>
+          <button class="btn principal" type="submit">Añadir</button>
+        </form>
+        <ul class="elementos" data-lista="nombres"></ul>
+      </section>
+      <p class="peq muted centro">Lo que escribes como «Nuevo…» al pedir también se guarda aquí solo.</p>
+    </main>
+
+    <footer class="pie">
+      <div>barOLA · Code por Hombrelobo</div>
+      <div class="peq">Versión para un solo móvil, sin Internet: todo se guarda en este teléfono.</div>
+      <div class="peq">Software libre · GPL-3.0 · Versión <span id="version"></span></div>
+    </footer>
+  </div>
+
+  <main class="barman-pantalla" data-vista="barman" hidden>
+    <h1>Pedido <span id="total-barman">0</span></h1>
+    <ul class="barman-lista" id="barman"></ul>
+    <p class="vacio" id="vacio-barman">No hay nada pedido.</p>
+    <button type="button" class="btn grande volver" id="volver">← Volver</button>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
