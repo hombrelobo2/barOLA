@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# barOLA móvil: compila el APK de Android (carpeta movil/) y lo deja para descargar.
+# - En cada push que toque movil/: artefacto «barOLA-movil-apk» en la página de la ejecución.
+# - En main (o a mano con «Run workflow»): además lo publica en la release fija «movil»,
+#   con un enlace que no cambia: releases/download/movil/barOLA-movil.apk
+name: APK barOLA móvil
+
+on:
+  push:
+    paths:
+      - "movil/**"
+      - ".github/workflows/apk-movil.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-movil-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: movil
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: movil/package-lock.json
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Dependencias y pruebas
+        run: |
+          npm ci
+          npm test
+
+      - name: Copiar la web a Android
+        run: npx cap sync android
+
+      - name: Compilar APK
+        working-directory: movil/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../barOLA-movil.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: barOLA-movil-apk
+          path: movil/barOLA-movil.apk
+          if-no-files-found: error
+
+      - name: Publicar en la release «movil»
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(cat VERSION)
+          NOTAS="barOLA móvil ${VERSION} (compilación ${GITHUB_RUN_NUMBER}, ${GITHUB_SHA::7}). Para un solo móvil, sin Internet. Abre este enlace desde el móvil Android y descarga barOLA-movil.apk."
+          if gh release view movil >/dev/null 2>&1; then
+            gh release upload movil barOLA-movil.apk --clobber
+            gh release edit movil --title "barOLA móvil ${VERSION}" --notes "$NOTAS"
+          else
+            gh release create movil barOLA-movil.apk --title "barOLA móvil ${VERSION}" --notes "$NOTAS" --target "$GITHUB_SHA"
+          fi

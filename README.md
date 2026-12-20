@@ -13,6 +13,10 @@ App para pedir tragos en el bar desde el móvil. De la familia [CestaOLA](https:
   <img src="docs/movil-barman.png" width="240" alt="Pantalla del barman">
 </p>
 
+## 📱 Versión para un solo móvil (APK, sin Internet)
+
+En [`movil/`](movil/) hay una versión **individual** como app de Android: funciona sin Internet ni servidor y guarda todo en el teléfono. Descarga: [release «movil»](https://github.com/hombrelobo2/barOLA/releases/tag/movil) → `barOLA-movil.apk`. Instrucciones de instalación en [`movil/README.md`](movil/README.md). No toca la versión de servidor.
+
 ## 🐳 Portainer
 
 Igual que CestaOLA: *Stacks → Add stack → Web editor* y pegar [`docker-compose.portainer.yml`](docker-compose.portainer.yml) (o *Repository* con ese archivo). La imagen se construye desde `https://github.com/hombrelobo2/barOLA.git#main`, así que un cambio llega al fusionar en `main` y redesplegar el stack.
